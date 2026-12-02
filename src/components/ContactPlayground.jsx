@@ -120,7 +120,7 @@ export function ContactPlayground({ soundEnabled, onOpenResume }) {
                 <MagneticButton
                   onClick={handleCopy}
                   className="pill-btn"
-                  style={{ borderColor: 'rgba(133, 139, 104,0.45)', background: 'rgba(255, 255, 255,0.8)', color: 'var(--text-main)', padding: '0.6rem 0.95rem' }}
+                  style={{ borderColor: 'rgba(133, 139, 104,0.45)', background: 'color-mix(in srgb, var(--surface) 80%, transparent)', color: 'var(--text-main)', padding: '0.6rem 0.95rem' }}
                 >
                   {copied ? (
                     <>
@@ -138,7 +138,7 @@ export function ContactPlayground({ soundEnabled, onOpenResume }) {
                 <MagneticButton
                   href={`mailto:${PROFILE.email}`}
                   className="pill-btn"
-                  style={{ background: 'rgba(255, 255, 255,0.8)', color: 'var(--secondary)', padding: '0.6rem 0.95rem' }}
+                  style={{ background: 'color-mix(in srgb, var(--surface) 80%, transparent)', color: 'var(--secondary)', padding: '0.6rem 0.95rem' }}
                 >
                   <Mail size={14} />
                   <span>Email Me</span>
@@ -149,7 +149,7 @@ export function ContactPlayground({ soundEnabled, onOpenResume }) {
                   target="_blank"
                   rel="noreferrer"
                   className="pill-btn"
-                  style={{ background: 'rgba(255, 255, 255,0.8)', color: 'var(--secondary)', padding: '0.6rem 0.95rem' }}
+                  style={{ background: 'color-mix(in srgb, var(--surface) 80%, transparent)', color: 'var(--secondary)', padding: '0.6rem 0.95rem' }}
                 >
                   <FolderGit2 size={14} />
                   <span>GitHub</span>
@@ -160,7 +160,7 @@ export function ContactPlayground({ soundEnabled, onOpenResume }) {
                   target="_blank"
                   rel="noreferrer"
                   className="pill-btn"
-                  style={{ background: 'rgba(255, 255, 255,0.8)', color: 'var(--secondary)', padding: '0.6rem 0.95rem' }}
+                  style={{ background: 'color-mix(in srgb, var(--surface) 80%, transparent)', color: 'var(--secondary)', padding: '0.6rem 0.95rem' }}
                 >
                   <Linkedin size={14} />
                   <span>LinkedIn</span>
@@ -182,7 +182,7 @@ export function ContactPlayground({ soundEnabled, onOpenResume }) {
                 marginTop: '2rem',
                 borderRadius: '1rem',
                 border: '1px solid rgba(48, 61, 50,0.1)',
-                background: 'rgba(255, 255, 255,0.68)',
+                background: 'color-mix(in srgb, var(--surface) 68%, transparent)',
                 padding: '1rem',
               }}
             >

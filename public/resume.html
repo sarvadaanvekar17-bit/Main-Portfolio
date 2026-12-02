@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sarvada Anvekar — Resume</title>
+<style>
+  :root {
+    --olive: #343B2B;
+    --moss: #454C35;
+    --sage: #858A70;
+    --cream: #E9DFC9;
+    --ivory: #F5F0E5;
+    --gold: #B69A68;
+    --taupe: #A99C87;
+    --espresso: #292720;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    background: #E8E2D2;
+    color: var(--espresso);
+    padding: 2.5rem 1rem;
+    line-height: 1.55;
+  }
+  .sheet {
+    max-width: 820px;
+    margin: 0 auto;
+    background: var(--ivory);
+    border: 1px solid rgba(41,39,32,0.12);
+    box-shadow: 0 24px 60px -24px rgba(41,39,32,0.35);
+    padding: clamp(2rem, 5vw, 3.5rem);
+  }
+  header { border-bottom: 2px solid var(--olive); padding-bottom: 1.4rem; margin-bottom: 1.6rem; }
+  h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; color: var(--olive); }
+  .role { font-size: 1.05rem; color: var(--moss); margin-top: 0.3rem; font-weight: 500; }
+  .contact { margin-top: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-size: 0.85rem; color: var(--taupe); }
+  .contact a { color: var(--moss); text-decoration: none; }
+  h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem;
+    color: var(--olive);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin: 1.8rem 0 0.8rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  h2::after { content: ''; flex: 1; height: 1px; background: var(--gold); opacity: 0.6; }
+  p.bio { color: #4A4636; font-size: 0.95rem; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 2rem; }
+  .item { padding: 0.55rem 0; border-bottom: 1px solid rgba(41,39,32,0.08); }
+  .item .t { font-weight: 600; color: var(--espresso); font-size: 0.95rem; }
+  .item .s { font-size: 0.82rem; color: var(--taupe); }
+  .skills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .tag {
+    font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+    border: 1px solid rgba(69,76,53,0.4); color: var(--moss);
+    border-radius: 999px; padding: 0.28rem 0.75rem; background: rgba(233,223,201,0.5);
+  }
+  .edu { border-left: 3px solid var(--gold); padding-left: 1rem; }
+  .actions { max-width: 820px; margin: 1.4rem auto 0; display: flex; gap: 0.8rem; justify-content: center; }
+  .btn {
+    font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+    padding: 0.8rem 1.6rem; border-radius: 999px; border: 1px solid var(--olive);
+    background: var(--olive); color: var(--ivory); text-decoration: none;
+  }
+  .btn.ghost { background: transparent; color: var(--olive); }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } body { padding: 1rem 0.5rem; } }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .sheet { box-shadow: none; border: none; max-width: 100%; }
+    .actions { display: none; }
+    a { color: var(--espresso); text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="sheet">
+    <header>
+      <h1>Sarvada Anvekar</h1>
+      <p class="role">Full Stack Developer &amp; Creative Thinker</p>
+      <div class="contact">
+        <span>Solapur, India</span>
+        <a href="mailto:sarvadaanvekar1234@gmail.com">sarvadaanvekar1234@gmail.com</a>
+        <a href="https://www.linkedin.com/in/sarvada-anvekar-2879b1274">linkedin.com/in/sarvada-anvekar</a>
+        <a href="https://github.com/sarvadaanvekar17-bit">github.com/sarvadaanvekar17-bit</a>
+      </div>
+    </header>
+
+    <h2>Profile</h2>
+    <p class="bio">
+      Computer Science Engineering student passionate about building thoughtful web experiences
+      where creativity meets technology. Exploring full-stack development and the possibilities of
+      Generative AI — currently shipping real projects and an interactive portfolio.
+    </p>
+
+    <h2>Education</h2>
+    <div class="item edu" style="border-bottom:none">
+      <div class="t">B.Tech — Computer Science Engineering</div>
+      <div class="s">Shree Siddheshwar Women's College of Engineering, Solapur · 2022 — 2026</div>
+    </div>
+
+    <h2>Certifications</h2>
+    <div class="item" style="border-bottom:none">
+      <div class="t">Data Analysis with Python</div>
+      <div class="s">Cognizant · IBM SkillsNetwork · 2024</div>
+    </div>
+
+    <h2>Selected Projects</h2>
+    <div class="grid">
+      <div class="item">
+        <div class="t">BiteBox — Food Ordering App</div>
+        <div class="s">Menu browsing, cart management &amp; interactive ordering · HTML5, CSS3, JavaScript</div>
+      </div>
+      <div class="item">
+        <div class="t">COSMORA — Space Explorer</div>
+        <div class="s">Planets, galaxies, missions &amp; animated space interface · HTML5, CSS3, JavaScript, Bootstrap 5, Canvas</div>
+      </div>
+      <div class="item">
+        <div class="t">US.par — Travel App</div>
+        <div class="s">Destination discovery &amp; responsive travel experience · HTML5, CSS3, JavaScript, Bootstrap 5</div>
+      </div>
+    </div>
+
+    <h2>Toolkit</h2>
+    <div class="skills">
+      <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+      <span class="tag">React</span><span class="tag">Java</span><span class="tag">Spring Boot</span>
+      <span class="tag">Python</span><span class="tag">Git</span><span class="tag">GitHub</span>
+      <span class="tag">Generative AI</span><span class="tag">Three.js</span><span class="tag">GSAP</span>
+      <span class="tag">Framer Motion</span>
+    </div>
+
+    <h2>Journey</h2>
+    <div class="grid">
+      <div class="item"><div class="t">2022 — 2026</div><div class="s">B.E./B.Tech CSE — core CS, Java, Python, algorithms &amp; DBMS</div></div>
+      <div class="item"><div class="t">2024 — 2025</div><div class="s">Shipping end-to-end web products — HTML5, CSS3, JavaScript, React, Spring Boot</div></div>
+      <div class="item"><div class="t">2025 — Present</div><div class="s">Bridging full-stack engineering &amp; Generative AI — Python, interactive web UX</div></div>
+    </div>
+  </main>
+
+  <div class="actions">
+    <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    <a class="btn ghost" href="/">← Back to portfolio</a>
+  </div>
+</body>
+</html>

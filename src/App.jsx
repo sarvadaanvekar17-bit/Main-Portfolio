@@ -12,11 +12,12 @@ import { FloatingShapes } from './components/FloatingShapes';
 import { Footer } from './components/Footer';
 import { HeroPlayground } from './components/HeroPlayground';
 import { IntroCinematic } from './components/IntroCinematic';
+import { CinematicHero } from './components/CinematicHero';
 import { Navbar } from './components/Navbar';
 import { ProjectsArcade } from './components/ProjectsArcade';
 import { ResumeModal } from './components/ResumeModal';
 import { SkillsConstellation } from './components/SkillsConstellation';
-import { playChime, playModalOpen } from './utils/sound';
+import { playChime, playModalOpen, playPop } from './utils/sound';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -49,6 +50,16 @@ export function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Cute pop sound on any button/link click (only when sound is enabled)
+  useEffect(() => {
+    const onClick = (e) => {
+      const el = e.target.closest('button, a, [role="button"]');
+      if (el && !el.disabled) playPop(soundEnabled);
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, [soundEnabled]);
+
   useEffect(() => {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       setFxEnabled(false);
@@ -76,20 +87,22 @@ export function App() {
 
       if (!fxEnabled) return;
 
-      // Section reveals
+      // Cinematic section reveals — scale + blur for a filmic entrance
       gsap.utils.toArray('.gsap-reveal').forEach((section) => {
         gsap.fromTo(
           section,
-          { opacity: 0, y: 28 },
+          { opacity: 0, y: 44, scale: 0.965, filter: 'blur(6px)' },
           {
             opacity: 1,
             y: 0,
-            duration: 0.72,
+            scale: 1,
+            filter: 'blur(0px)',
+            duration: 1.05,
             ease: 'power3.out',
-            clearProps: 'transform,opacity',
+            clearProps: 'transform,opacity,filter',
             scrollTrigger: {
               trigger: section,
-              start: 'top 86%',
+              start: 'top 88%',
               once: true,
             },
           }
@@ -185,17 +198,17 @@ export function App() {
         }}
         onOpenResume={() => {
           playModalOpen(soundEnabled);
-          setResumeOpen(true);
+          window.open('/resume.html', '_blank', 'noopener');
         }}
       />
 
       <main>
-        <HeroPlayground
+        <CinematicHero
           fxEnabled={fxEnabled}
           soundEnabled={soundEnabled}
           onOpenResume={() => {
             playModalOpen(soundEnabled);
-            setResumeOpen(true);
+            window.open('/resume.html', '_blank', 'noopener');
           }}
         />
 
@@ -224,7 +237,7 @@ export function App() {
           soundEnabled={soundEnabled}
           onOpenResume={() => {
             playModalOpen(soundEnabled);
-            setResumeOpen(true);
+            window.open('/resume.html', '_blank', 'noopener');
           }}
         />
       </main>
@@ -246,7 +259,7 @@ export function App() {
         fxEnabled={fxEnabled}
         onOpenResume={() => {
           playModalOpen(soundEnabled);
-          setResumeOpen(true);
+          window.open('/resume.html', '_blank', 'noopener');
         }}
       />
 

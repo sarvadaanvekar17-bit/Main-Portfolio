@@ -532,7 +532,7 @@ export function HeroPlayground({
                       style={{
                         borderRadius: '0.75rem',
                         border: '1px solid rgba(133, 139, 104,0.32)',
-                        background: 'rgba(255, 255, 255,0.9)',
+                        background: 'color-mix(in srgb, var(--surface) 90%, transparent)',
                         padding: '0.6rem 0.75rem',
                         fontSize: '0.7rem',
                         color: 'var(--secondary)',

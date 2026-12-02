@@ -1,156 +1,109 @@
-import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
-
-const EASE = [0.22, 1, 0.36, 1];
-
-const PETALS = [0, 1, 2, 3, 4, 5];
-const ORBS = [
-  { x: -190, y: -120, size: 54, color: '#A9AE91', delay: 0.55 },
-  { x: 210, y: -90, size: 38, color: '#626C49', delay: 0.7 },
-  { x: -160, y: 130, size: 44, color: '#FFF0A8', delay: 0.85 },
-  { x: 185, y: 140, size: 30, color: '#858B68', delay: 1.0 },
-];
+import gsap from 'gsap';
+import { useEffect, useRef, useState } from 'react';
 
 export function IntroCinematic({ onComplete }) {
-  const [exiting, setExiting] = useState(false);
+  const rootRef = useRef(null);
+  const leftRef = useRef(null);
+  const rightRef = useRef(null);
+  const kickerRef = useRef(null);
+  const lineRef = useRef(null);
+  const nameRef = useRef(null);
+  const subRef = useRef(null);
+  const prepRef = useRef(null);
+  const prepBarRef = useRef(null);
+  const [gone, setGone] = useState(false);
 
   useEffect(() => {
-    try {
-      sessionStorage.setItem('sarvada-intro-seen', '1');
-    } catch {
-      // storage unavailable — intro simply shows every load
-    }
-    const t = setTimeout(() => {
-      setExiting(true);
-      setTimeout(onComplete, 950);
-    }, 4300);
-    return () => clearTimeout(t);
+    try { sessionStorage.setItem('sarvada-intro-seen', '1'); } catch {}
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) { onComplete(); return; }
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        onComplete: () => {
+          setGone(true);
+          setTimeout(onComplete, 60);
+        },
+      });
+
+      // PHASE 0: "Preparing experience…" — quiet loader beat
+      tl.fromTo(prepRef.current,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.5, ease: 'power1.out' }, 0)
+        .fromTo(prepBarRef.current,
+        { scaleX: 0 },
+        { scaleX: 1, duration: 1.1, ease: 'power2.inOut' }, 0.2)
+        .to(prepRef.current, { opacity: 0, duration: 0.45, ease: 'power1.in' }, 1.5)
+
+      // SCENE 01-02: silk unfolds from center to full curtain
+      tl.fromTo(leftRef.current,
+        { xPercent: -102, scaleX: 0.96 },
+        { xPercent: 0, scaleX: 1, duration: 2.4, ease: 'power2.inOut' }, 1.7)
+        .fromTo(rightRef.current,
+          { xPercent: 102, scaleX: 0.96 },
+          { xPercent: 0, scaleX: 1, duration: 2.4, ease: 'power2.inOut' }, 1.7)
+        // slow cloth drift — panels breathe gently like suspended silk
+        .to(leftRef.current, {
+          yPercent: -1.4, skewY: -0.6,
+          duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: 1,
+        }, 1.4)
+        .to(rightRef.current, {
+          yPercent: 1.4, skewY: 0.6,
+          duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: 1,
+        }, 1.4)
+        // SCENE 03: signature typography
+        .fromTo(kickerRef.current,
+          { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 2.0)
+        .fromTo(lineRef.current,
+          { opacity: 0, y: 26 },
+          { opacity: 1, y: 0, duration: 1.0, ease: 'power3.out' }, 2.25)
+        .fromTo(nameRef.current,
+          { opacity: 0, y: 30, letterSpacing: '0.4em' },
+          { opacity: 1, y: 0, letterSpacing: '0.18em', duration: 1.1, ease: 'power3.out' }, 2.7)
+        .fromTo(subRef.current,
+          { opacity: 0 },
+          { opacity: 0.75, duration: 0.9 }, 3.3)
+        // SCENE 04: curtain glides apart — the reveal
+        .to(leftRef.current, { xPercent: -104, duration: 1.6, ease: 'power3.inOut' }, 4.1)
+        .to(rightRef.current, { xPercent: 104, duration: 1.6, ease: 'power3.inOut' }, 4.1)
+        .to(rootRef.current, { opacity: 0, duration: 0.7, ease: 'power1.inOut' }, 4.75);
+    }, rootRef);
+
+    return () => ctx.revert();
   }, [onComplete]);
 
-  const finish = () => {
-    if (exiting) return;
-    setExiting(true);
-    setTimeout(onComplete, 550);
+  const skip = () => {
+    setGone(true);
+    setTimeout(onComplete, 60);
   };
 
+  if (gone) return null;
+
   return (
-    <AnimatePresence>
-      {!exiting && (
-        <motion.div
-          key="cinematic-intro"
-          className="intro-overlay"
-          initial={{ clipPath: 'circle(150% at 50% 45%)' }}
-          animate={{ clipPath: 'circle(150% at 50% 45%)' }}
-          exit={{ clipPath: 'circle(0% at 50% 45%)' }}
-          transition={{ duration: 0.95, ease: [0.76, 0, 0.24, 1] }}
-          role="dialog"
-          aria-label="Intro animation"
-        >
-          {/* Stage */}
-          <div className="intro-stage" aria-hidden="true">
-            {/* Flower petals — assemble around the sphere */}
-            {PETALS.map((i) => (
-              <motion.div
-                key={i}
-                className="intro-petal"
-                initial={{
-                  x: (i % 2 === 0 ? -1 : 1) * (150 + i * 22),
-                  y: (i - 2.5) * 55,
-                  rotate: i * 47 + 30,
-                  opacity: 0,
-                  scale: 0.4,
-                }}
-                animate={{
-                  x: 0,
-                  y: -118,
-                  rotate: i * 60,
-                  opacity: 1,
-                  scale: 1,
-                }}
-                transition={{
-                  duration: 1.15,
-                  delay: 1.55 + i * 0.07,
-                  ease: EASE,
-                }}
-                style={{ '--petal-angle': `${i * 60}deg` }}
-              />
-            ))}
+    <div ref={rootRef} className="silk-root" role="dialog" aria-label="Loading introduction">
+      <div ref={leftRef} className="silk-panel silk-panel--left" aria-hidden="true" />
+      <div ref={rightRef} className="silk-panel silk-panel--right" aria-hidden="true" />
 
-            {/* Glossy peach sphere — drops in with a soft bounce */}
-            <motion.div
-              className="intro-sphere"
-              initial={{ y: '-58vh', opacity: 0 }}
-              animate={{
-                y: ['-58vh', '0vh', '-9vh', '0vh', '0vh'],
-                opacity: [0, 1, 1, 1, 1],
-              }}
-              transition={{
-                duration: 1.15,
-                times: [0, 0.52, 0.68, 0.82, 1],
-                ease: ['easeIn', 'easeOut', 'easeInOut', EASE],
-              }}
-            />
-            <motion.div
-              className="intro-sphere-shadow"
-              initial={{ scaleX: 0.2, opacity: 0 }}
-              animate={{ scaleX: [0.2, 1, 0.82, 1], opacity: [0, 0.35, 0.22, 0.3] }}
-              transition={{ duration: 1.15, times: [0, 0.52, 0.68, 1], ease: 'easeOut' }}
-            />
+      <div ref={prepRef} className="silk-prep">
+        <span className="silk-prep-text">Preparing experience…</span>
+        <span className="silk-prep-bar"><i ref={prepBarRef} /></span>
+      </div>
 
-            {/* Drifting pastel orbs */}
-            {ORBS.map((orb, i) => (
-              <motion.div
-                key={i}
-                className="intro-orb"
-                style={{ background: orb.color, width: orb.size, height: orb.size }}
-                initial={{ x: orb.x * 1.8, y: orb.y * 1.8, opacity: 0, scale: 0.3 }}
-                animate={{
-                  x: orb.x,
-                  y: [orb.y * 1.8, orb.y - 14, orb.y],
-                  opacity: 1,
-                  scale: 1,
-                }}
-                transition={{
-                  x: { duration: 1.1, delay: orb.delay, ease: EASE },
-                  y: { duration: 3.4, delay: orb.delay, ease: 'easeInOut', repeat: Infinity, repeatType: 'mirror' },
-                  opacity: { duration: 0.6, delay: orb.delay },
-                  scale: { duration: 0.7, delay: orb.delay, ease: EASE },
-                }}
-              />
-            ))}
-          </div>
+      <div className="silk-type">
+        <span ref={kickerRef} className="silk-kicker">
+          Unfolding a different perspective
+        </span>
+        <h1 ref={lineRef} className="silk-line">
+          A world of curiosity <em>&amp;</em> creation.
+        </h1>
+        <p ref={nameRef} className="silk-name">SARVADA ANVEKAR</p>
+        <span ref={subRef} className="silk-sub">Est. 2022 — still unfolding</span>
+      </div>
 
-          {/* Kinetic typography */}
-          <div className="intro-type">
-            <h1 className="intro-title font-heading">
-              {'HELLO, I\'M SARVADA'.split(' ').map((word, wi) => (
-                <motion.span
-                  key={wi}
-                  className="intro-word"
-                  initial={{ opacity: 0, y: 34, filter: 'blur(6px)' }}
-                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  transition={{ duration: 0.7, delay: 2.35 + wi * 0.14, ease: EASE }}
-                >
-                  {word}
-                  {wi < 3 ? '\u00A0' : ''}
-                </motion.span>
-              ))}
-            </h1>
-            <motion.p
-              className="intro-tagline"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 3.05, ease: EASE }}
-            >
-              A little creativity. <span className="text-gradient">A lot of code.</span>
-            </motion.p>
-          </div>
-
-          <button type="button" onClick={finish} className="intro-skip mono-tag">
-            Skip intro →
-          </button>
-        </motion.div>
-      )}
-    </AnimatePresence>
+      <button type="button" onClick={skip} className="silk-skip">
+        Skip intro →
+      </button>
+    </div>
   );
 }

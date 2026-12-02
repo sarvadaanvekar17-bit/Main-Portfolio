@@ -211,7 +211,7 @@ export function CommandPalette({
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 borderTop: '1px solid rgba(48, 61, 50,0.1)',
-                background: 'rgba(255, 255, 255,0.72)',
+                background: 'color-mix(in srgb, var(--surface) 72%, transparent)',
                 padding: '0.55rem 1rem',
                 fontSize: '0.68rem',
                 color: 'var(--text-muted)',

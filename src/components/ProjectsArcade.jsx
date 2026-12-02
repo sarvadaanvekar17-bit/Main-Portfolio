@@ -100,7 +100,7 @@ export function ProjectsArcade({ fxEnabled, soundEnabled }) {
 
                 <div className="tilt-pop" style={{ position: 'relative', zIndex: 1 }}>
                   <div className="project-top-row">
-                    <span className="section-badge" style={{ background: 'rgba(255, 255, 255,0.75)' }}>
+                    <span className="section-badge" style={{ background: 'color-mix(in srgb, var(--surface) 75%, transparent)' }}>
                       <Sparkles size={12} style={{ color: 'var(--accent)' }} />
                       <span>{project.category}</span>
                     </span>
@@ -208,7 +208,7 @@ export function ProjectsArcade({ fxEnabled, soundEnabled }) {
                   marginTop: '1.25rem',
                   borderRadius: '1rem',
                   border: '1px solid rgba(169, 174, 145,0.2)',
-                  background: 'rgba(255, 255, 255,0.8)',
+                  background: 'color-mix(in srgb, var(--surface) 80%, transparent)',
                   padding: '1rem',
                 }}
               >

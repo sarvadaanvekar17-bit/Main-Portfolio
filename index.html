@@ -8,14 +8,13 @@
       name="description"
       content="Sarvada Anvekar's Creative Playground — Computer Science Engineering graduate, aspiring Full Stack Developer & AI Engineering enthusiast."
     />
-    <meta name="theme-color" content="#F5F0E3" />
+    <meta name="theme-color" content="#292720" />
     <script>
       (function () {
         try {
           var t = localStorage.getItem('sarvada-theme');
-          if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.setAttribute('data-theme', 'dark');
-          }
+          var light = t === 'light' || (!t && window.matchMedia('(prefers-color-scheme: light)').matches);
+          if (light) document.documentElement.setAttribute('data-theme', 'light');
         } catch (e) {}
       })();
     </script>

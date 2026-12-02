@@ -23,17 +23,13 @@ export function Navbar({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState('top');
   const [theme, setTheme] = useState(
-    () => document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+    () => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'
   );
 
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
     setTheme(next);
-    if (next === 'dark') {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    } else {
-      document.documentElement.removeAttribute('data-theme');
-    }
+    document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('sarvada-theme', next); } catch {}
   };
 

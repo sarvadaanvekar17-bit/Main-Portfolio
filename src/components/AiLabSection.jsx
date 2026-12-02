@@ -338,7 +338,7 @@ export function AiLabSection({ soundEnabled }) {
                 justifyContent: 'space-between',
                 borderRadius: '1.1rem',
                 border: '1px solid rgba(48, 61, 50,0.1)',
-                background: 'rgba(255, 255, 255,0.72)',
+                background: 'color-mix(in srgb, var(--surface) 72%, transparent)',
                 padding: '1.25rem',
               }}
             >

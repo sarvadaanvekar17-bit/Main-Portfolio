@@ -215,7 +215,7 @@ export function SkillsConstellation({ fxEnabled = true, soundEnabled }) {
                 marginTop: '1.2rem',
                 borderRadius: '1rem',
                 border: '1px solid rgba(48, 61, 50,0.1)',
-                background: 'rgba(255, 255, 255,0.75)',
+                background: 'color-mix(in srgb, var(--surface) 75%, transparent)',
                 padding: '0.9rem',
               }}
             >

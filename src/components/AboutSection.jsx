@@ -127,7 +127,7 @@ export function AboutSection({ persona, onChangePersona, fxEnabled, soundEnabled
           </p>
 
           {/* Interactive Persona Lens Switcher */}
-          <div className="persona-card" style={{ marginTop: '1.5rem', background: 'rgba(255, 255, 255,0.65)', border: '1px solid rgba(48, 61, 50,0.1)' }}>
+          <div className="persona-card" style={{ marginTop: '1.5rem', background: 'color-mix(in srgb, var(--surface) 65%, transparent)', border: '1px solid rgba(48, 61, 50,0.1)' }}>
             <div className="persona-header">
               <span className="mono-tag" style={{ color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                 Explore My Profile As:
