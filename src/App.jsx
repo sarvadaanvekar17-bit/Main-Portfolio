@@ -11,7 +11,7 @@ import { EducationSection } from './components/EducationSection';
 import { FloatingShapes } from './components/FloatingShapes';
 import { Footer } from './components/Footer';
 import { HeroPlayground } from './components/HeroPlayground';
-import { LoadingScreen } from './components/LoadingScreen';
+import { IntroCinematic } from './components/IntroCinematic';
 import { Navbar } from './components/Navbar';
 import { ProjectsArcade } from './components/ProjectsArcade';
 import { ResumeModal } from './components/ResumeModal';
@@ -21,7 +21,15 @@ import { playChime, playModalOpen } from './utils/sound';
 gsap.registerPlugin(ScrollTrigger);
 
 export function App() {
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(() => {
+    try {
+      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return true;
+      return sessionStorage.getItem('sarvada-intro-seen') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [replayNonce, setReplayNonce] = useState(0);
   const [persona, setPersona] = useState('recruiter');
   const [fxEnabled, setFxEnabled] = useState(true);
   const [soundEnabled, setSoundEnabled] = useState(false);
@@ -151,7 +159,12 @@ export function App() {
 
   return (
     <div ref={appRef} className="app-shell">
-      {!loaded && <LoadingScreen onComplete={() => setLoaded(true)} />}
+      {!loaded && (
+        <IntroCinematic
+          key={replayNonce}
+          onComplete={() => setLoaded(true)}
+        />
+      )}
 
       <div className="scroll-progress-track" aria-hidden="true">
         <div ref={progressBarRef} className="scroll-progress-bar" />
@@ -216,7 +229,15 @@ export function App() {
         />
       </main>
 
-      <Footer />
+      <Footer onReplayIntro={() => {
+        try {
+          sessionStorage.removeItem('sarvada-intro-seen');
+        } catch {
+          // ignore
+        }
+        setLoaded(false);
+        setReplayNonce((n) => n + 1);
+      }} />
 
       <CommandPalette
         open={paletteOpen}

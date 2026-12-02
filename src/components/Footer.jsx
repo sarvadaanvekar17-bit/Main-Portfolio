@@ -1,4 +1,4 @@
-import { ArrowUp, FolderGit2, Linkedin, Mail } from 'lucide-react';
+import { ArrowUp, FolderGit2, Linkedin, Mail, RotateCcw } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { MagneticButton } from './MagneticButton';
 
@@ -29,7 +29,7 @@ const SOCIALS = [
   },
 ];
 
-export function Footer() {
+export function Footer({ onReplayIntro }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -100,6 +100,17 @@ export function Footer() {
         <p className="footer-copy footer-copy--accent">
           Designed &amp; built by Sarvada, among the stars and the code.
         </p>
+        {onReplayIntro && (
+          <button
+            type="button"
+            onClick={onReplayIntro}
+            className="footer-top-btn"
+            style={{ marginLeft: 'auto' }}
+          >
+            <RotateCcw size={13} />
+            <span>Replay intro</span>
+          </button>
+        )}
       </div>
     </footer>
   );
