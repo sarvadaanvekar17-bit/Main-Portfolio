@@ -36,22 +36,22 @@ export function ThreeNeuralOrb({ fxEnabled, soundEnabled }) {
     const orbGroup = new THREE.Group();
     scene.add(orbGroup);
 
-    // Outer icosahedron wireframe (#C4B5FD)
+    // Outer icosahedron wireframe (#DCCBFA)
     const wireGeo = new THREE.IcosahedronGeometry(1.18, 2);
     const wireMat = new THREE.MeshBasicMaterial({
-      color: 0xc4b5fd,
+      color: 0xdccbfa,
       wireframe: true,
       transparent: true,
-      opacity: 0.48,
+      opacity: 0.7,
     });
     const wireMesh = new THREE.Mesh(wireGeo, wireMat);
     orbGroup.add(wireMesh);
 
-    // Inner glowing crystal (#A855F7)
+    // Inner glowing crystal (#F49B91)
     const coreGeo = new THREE.OctahedronGeometry(0.66, 1);
     const coreMat = new THREE.MeshStandardMaterial({
-      color: 0xa855f7,
-      emissive: 0x6b21a8,
+      color: 0xf49b91,
+      emissive: 0xe2705f,
       emissiveIntensity: 0.9,
       roughness: 0.25,
       metalness: 0.65,
@@ -60,12 +60,12 @@ export function ThreeNeuralOrb({ fxEnabled, soundEnabled }) {
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     orbGroup.add(coreMesh);
 
-    // Orbital accent ring (#F9A8D4)
+    // Orbital accent ring (#E2705F)
     const ringGeo = new THREE.TorusGeometry(1.52, 0.018, 12, 96);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0xf9a8d4,
+      color: 0xe2705f,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.6,
     });
     const ringMesh = new THREE.Mesh(ringGeo, ringMat);
     ringMesh.rotation.x = Math.PI / 2.6;
@@ -76,9 +76,9 @@ export function ThreeNeuralOrb({ fxEnabled, soundEnabled }) {
     const particleCount = 110;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
-    const c1 = new THREE.Color(0xa855f7);
-    const c2 = new THREE.Color(0xc4b5fd);
-    const c3 = new THREE.Color(0xf9a8d4);
+    const c1 = new THREE.Color(0xf49b91);
+    const c2 = new THREE.Color(0xdccbfa);
+    const c3 = new THREE.Color(0xe2705f);
     const palette = [c1, c2, c3];
 
     for (let i = 0; i < particleCount; i++) {
@@ -108,10 +108,10 @@ export function ThreeNeuralOrb({ fxEnabled, soundEnabled }) {
     orbGroup.add(points);
 
     // Lighting
-    const ambient = new THREE.AmbientLight(0xc4b5fd, 1.1);
-    const pointPurple = new THREE.PointLight(0xa855f7, 6, 12);
+    const ambient = new THREE.AmbientLight(0xfff6ec, 1.4);
+    const pointPurple = new THREE.PointLight(0xf49b91, 6, 12);
     pointPurple.position.set(2.5, 2.2, 3);
-    const pointPink = new THREE.PointLight(0xf9a8d4, 5, 12);
+    const pointPink = new THREE.PointLight(0xdccbfa, 5, 12);
     pointPink.position.set(-2.5, -2.0, 2.4);
     scene.add(ambient, pointPurple, pointPink);
 
@@ -211,7 +211,7 @@ export function ThreeNeuralOrb({ fxEnabled, soundEnabled }) {
 
       <div className="sandbox-overlay-top">
         <span className="sandbox-chip">Three.js WebGL · Move &amp; Click</span>
-        <span className="sandbox-chip" style={{ color: 'var(--accent)', borderColor: 'rgba(249,168,212,0.28)' }}>
+        <span className="sandbox-chip" style={{ color: 'var(--accent)', borderColor: 'rgba(255, 214, 194,0.28)' }}>
           Pulses: {pulseCount}
         </span>
       </div>

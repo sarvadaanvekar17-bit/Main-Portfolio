@@ -1,21 +1,21 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Core Design Identity Palette */
-  --bg: #100D19;
-  --surface: #1B1628;
-  --surface-elevated: #241D36;
-  --primary: #A855F7;
-  --secondary: #C4B5FD;
-  --accent: #F9A8D4;
-  --text-main: #F8F5FF;
-  --text-muted: #A49BB5;
+  /* Core Design Identity Palette — Warm Ivory & Pastel */
+  --bg: #FFF9F0;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFEFE2;
+  --primary: #F49B91;
+  --secondary: #8A6D80;
+  --accent: #B96A7E;
+  --text-main: #392B40;
+  --text-muted: #8A7684;
 
   /* Gradients & Borders */
-  --gradient-brand: linear-gradient(125deg, #C4B5FD 0%, #A855F7 48%, #F9A8D4 100%);
-  --gradient-cta: linear-gradient(135deg, #A855F7 0%, #9333EA 45%, #EC4899 100%);
-  --border-subtle: rgba(196, 181, 253, 0.14);
-  --border-glow: rgba(168, 85, 247, 0.48);
+  --gradient-brand: linear-gradient(125deg, #DCCBFA 0%, #F49B91 55%, #8A6D80 100%);
+  --gradient-cta: linear-gradient(135deg, #F49B91 0%, #E2705F 50%, #C77B8E 100%);
+  --border-subtle: rgba(57, 43, 64, 0.12);
+  --border-glow: rgba(244, 155, 145, 0.55);
 
   /* Typography */
   --font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
@@ -29,9 +29,9 @@
   --radius-pill: 9999px;
 
   --shadow-glass:
-    0 20px 50px -15px rgba(7, 4, 15, 0.78),
-    inset 0 1px 0 0 rgba(248, 245, 255, 0.08);
+    0 20px 50px -18px rgba(57, 43, 64, 0.18),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
   --shadow-glow:
-    0 22px 60px -16px rgba(168, 85, 247, 0.25),
-    0 0 34px -12px rgba(249, 168, 212, 0.22);
+    0 22px 60px -18px rgba(244, 155, 145, 0.28),
+    0 0 34px -14px rgba(220, 203, 250, 0.4);
 }

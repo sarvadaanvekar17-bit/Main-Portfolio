@@ -31,7 +31,7 @@ export function ResumeModal({ open, onClose }) {
                 justifyContent: 'space-between',
                 alignItems: 'flex-start',
                 gap: '1rem',
-                borderBottom: '1px solid rgba(248,245,255,0.1)',
+                borderBottom: '1px solid rgba(57, 43, 64,0.1)',
                 paddingBottom: '1.25rem',
               }}
             >
@@ -91,8 +91,8 @@ export function ResumeModal({ open, onClose }) {
                       key={t.id}
                       style={{
                         borderRadius: '1rem',
-                        border: '1px solid rgba(248,245,255,0.1)',
-                        background: 'rgba(16,13,25,0.72)',
+                        border: '1px solid rgba(57, 43, 64,0.1)',
+                        background: 'rgba(255, 255, 255,0.72)',
                         padding: '0.85rem',
                       }}
                     >
@@ -118,8 +118,8 @@ export function ResumeModal({ open, onClose }) {
                       key={p.id}
                       style={{
                         borderRadius: '1rem',
-                        border: '1px solid rgba(248,245,255,0.1)',
-                        background: 'rgba(16,13,25,0.72)',
+                        border: '1px solid rgba(57, 43, 64,0.1)',
+                        background: 'rgba(255, 255, 255,0.72)',
                         padding: '0.85rem',
                       }}
                     >

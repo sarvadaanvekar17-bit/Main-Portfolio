@@ -103,7 +103,7 @@ export function ContactPlayground({ soundEnabled, onOpenResume }) {
         <div className="contact-grid">
           <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
-              <div className="section-badge" style={{ borderColor: 'rgba(249,168,212,0.38)', background: 'var(--bg)', color: 'var(--accent)' }}>
+              <div className="section-badge" style={{ borderColor: 'rgba(255, 214, 194,0.38)', background: 'var(--bg)', color: 'var(--accent)' }}>
                 <Sparkles size={14} />
                 <span>07 / SAY HI &amp; COLLABORATE</span>
               </div>
@@ -120,7 +120,7 @@ export function ContactPlayground({ soundEnabled, onOpenResume }) {
                 <MagneticButton
                   onClick={handleCopy}
                   className="pill-btn"
-                  style={{ borderColor: 'rgba(168,85,247,0.45)', background: 'rgba(16,13,25,0.8)', color: 'var(--text-main)', padding: '0.6rem 0.95rem' }}
+                  style={{ borderColor: 'rgba(244, 155, 145,0.45)', background: 'rgba(255, 255, 255,0.8)', color: 'var(--text-main)', padding: '0.6rem 0.95rem' }}
                 >
                   {copied ? (
                     <>
@@ -138,7 +138,7 @@ export function ContactPlayground({ soundEnabled, onOpenResume }) {
                 <MagneticButton
                   href={`mailto:${PROFILE.email}`}
                   className="pill-btn"
-                  style={{ background: 'rgba(16,13,25,0.8)', color: 'var(--secondary)', padding: '0.6rem 0.95rem' }}
+                  style={{ background: 'rgba(255, 255, 255,0.8)', color: 'var(--secondary)', padding: '0.6rem 0.95rem' }}
                 >
                   <Mail size={14} />
                   <span>Email Me</span>
@@ -149,7 +149,7 @@ export function ContactPlayground({ soundEnabled, onOpenResume }) {
                   target="_blank"
                   rel="noreferrer"
                   className="pill-btn"
-                  style={{ background: 'rgba(16,13,25,0.8)', color: 'var(--secondary)', padding: '0.6rem 0.95rem' }}
+                  style={{ background: 'rgba(255, 255, 255,0.8)', color: 'var(--secondary)', padding: '0.6rem 0.95rem' }}
                 >
                   <FolderGit2 size={14} />
                   <span>GitHub</span>
@@ -160,7 +160,7 @@ export function ContactPlayground({ soundEnabled, onOpenResume }) {
                   target="_blank"
                   rel="noreferrer"
                   className="pill-btn"
-                  style={{ background: 'rgba(16,13,25,0.8)', color: 'var(--secondary)', padding: '0.6rem 0.95rem' }}
+                  style={{ background: 'rgba(255, 255, 255,0.8)', color: 'var(--secondary)', padding: '0.6rem 0.95rem' }}
                 >
                   <Linkedin size={14} />
                   <span>LinkedIn</span>
@@ -181,8 +181,8 @@ export function ContactPlayground({ soundEnabled, onOpenResume }) {
               style={{
                 marginTop: '2rem',
                 borderRadius: '1rem',
-                border: '1px solid rgba(248,245,255,0.1)',
-                background: 'rgba(16,13,25,0.68)',
+                border: '1px solid rgba(57, 43, 64,0.1)',
+                background: 'rgba(255, 255, 255,0.68)',
                 padding: '1rem',
               }}
             >
@@ -202,7 +202,7 @@ export function ContactPlayground({ soundEnabled, onOpenResume }) {
                     onClick={() => bumpReaction(item.key)}
                     className="pill-btn"
                     style={{
-                      borderColor: 'rgba(196,181,253,0.28)',
+                      borderColor: 'rgba(220, 203, 250,0.28)',
                       background: 'var(--surface)',
                       color: 'var(--text-main)',
                       padding: '0.48rem 0.85rem',

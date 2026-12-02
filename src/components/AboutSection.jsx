@@ -114,7 +114,7 @@ export function AboutSection({ persona, onChangePersona, fxEnabled, soundEnabled
       <div className="about-grid">
         <div className="glass-panel gradient-ring about-story-card">
           <div className="about-story-header">
-            <span className="section-badge" style={{ background: 'rgba(168,85,247,0.16)' }}>
+            <span className="section-badge" style={{ background: 'rgba(244, 155, 145,0.16)' }}>
               <Sparkles size={13} style={{ color: 'var(--accent)' }} />
               <span>Personal Introduction</span>
             </span>
@@ -127,7 +127,7 @@ export function AboutSection({ persona, onChangePersona, fxEnabled, soundEnabled
           </p>
 
           {/* Interactive Persona Lens Switcher */}
-          <div className="persona-card" style={{ marginTop: '1.5rem', background: 'rgba(16,13,25,0.65)', border: '1px solid rgba(248,245,255,0.1)' }}>
+          <div className="persona-card" style={{ marginTop: '1.5rem', background: 'rgba(255, 255, 255,0.65)', border: '1px solid rgba(57, 43, 64,0.1)' }}>
             <div className="persona-header">
               <span className="mono-tag" style={{ color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                 Explore My Profile As:
@@ -243,7 +243,7 @@ export function AboutSection({ persona, onChangePersona, fxEnabled, soundEnabled
             >
               <div>
                 <div className="project-top-row">
-                  <span className="section-badge" style={{ background: 'rgba(168,85,247,0.16)', fontWeight: 600 }}>
+                  <span className="section-badge" style={{ background: 'rgba(244, 155, 145,0.16)', fontWeight: 600 }}>
                     {step.badge}
                   </span>
                   <span className="mono-tag" style={{ color: 'var(--accent)' }}>
@@ -264,10 +264,10 @@ export function AboutSection({ persona, onChangePersona, fxEnabled, soundEnabled
 
               <ul
                 className="bullet-list"
-                style={{ marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid rgba(248,245,255,0.1)' }}
+                style={{ marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid rgba(57, 43, 64,0.1)' }}
               >
                 {step.highlights.map((h) => (
-                  <li key={h} className="bullet-item" style={{ color: 'rgba(248,245,255,0.86)' }}>
+                  <li key={h} className="bullet-item" style={{ color: 'rgba(57, 43, 64,0.86)' }}>
                     <Sparkles size={14} style={{ color: 'var(--accent)', flexShrink: 0, marginTop: '0.15rem' }} />
                     <span>{h}</span>
                   </li>

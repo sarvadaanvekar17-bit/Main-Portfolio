@@ -100,7 +100,7 @@ export function ProjectsArcade({ fxEnabled, soundEnabled }) {
 
                 <div className="tilt-pop" style={{ position: 'relative', zIndex: 1 }}>
                   <div className="project-top-row">
-                    <span className="section-badge" style={{ background: 'rgba(16,13,25,0.75)' }}>
+                    <span className="section-badge" style={{ background: 'rgba(255, 255, 255,0.75)' }}>
                       <Sparkles size={12} style={{ color: 'var(--accent)' }} />
                       <span>{project.category}</span>
                     </span>
@@ -189,7 +189,7 @@ export function ProjectsArcade({ fxEnabled, soundEnabled }) {
                 <X size={16} />
               </button>
 
-              <div className="section-badge" style={{ background: 'rgba(168,85,247,0.16)' }}>
+              <div className="section-badge" style={{ background: 'rgba(244, 155, 145,0.16)' }}>
                 <span>{selectedProject.category}</span>
                 <span>·</span>
                 <span>{selectedProject.year}</span>
@@ -199,7 +199,7 @@ export function ProjectsArcade({ fxEnabled, soundEnabled }) {
                 {selectedProject.title}
               </h3>
               <p className="project-tagline">{selectedProject.tagline}</p>
-              <p style={{ marginTop: '1rem', fontSize: '0.94rem', color: 'rgba(248,245,255,0.92)' }}>
+              <p style={{ marginTop: '1rem', fontSize: '0.94rem', color: 'rgba(57, 43, 64,0.92)' }}>
                 {selectedProject.description}
               </p>
 
@@ -207,8 +207,8 @@ export function ProjectsArcade({ fxEnabled, soundEnabled }) {
                 style={{
                   marginTop: '1.25rem',
                   borderRadius: '1rem',
-                  border: '1px solid rgba(196,181,253,0.2)',
-                  background: 'rgba(16,13,25,0.8)',
+                  border: '1px solid rgba(220, 203, 250,0.2)',
+                  background: 'rgba(255, 255, 255,0.8)',
                   padding: '1rem',
                 }}
               >
@@ -240,7 +240,7 @@ export function ProjectsArcade({ fxEnabled, soundEnabled }) {
                 style={{
                   marginTop: '1.4rem',
                   paddingTop: '1.2rem',
-                  borderTop: '1px solid rgba(248,245,255,0.1)',
+                  borderTop: '1px solid rgba(57, 43, 64,0.1)',
                   display: 'flex',
                   flexWrap: 'wrap',
                   justifyContent: 'space-between',

@@ -63,7 +63,7 @@ export function HeroPlayground({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const palette = ['#A855F7', '#C4B5FD', '#F9A8D4', '#F8F5FF'];
+    const palette = ['#F49B91', '#DCCBFA', '#E2705F', '#392B40'];
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -131,7 +131,7 @@ export function HeroPlayground({
           const dist = Math.hypot(a.x - b.x, a.y - b.y);
           if (dist < 92) {
             const alpha = (1 - dist / 92) * 0.42;
-            ctx.strokeStyle = `rgba(196, 181, 253, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(220, 203, 250, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -144,7 +144,7 @@ export function HeroPlayground({
           const dPtr = Math.hypot(list[i].x - ptr.x, list[i].y - ptr.y);
           if (dPtr < 115) {
             const alpha = (1 - dPtr / 115) * 0.65;
-            ctx.strokeStyle = `rgba(249, 168, 212, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(255, 214, 194, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 1.2;
             ctx.beginPath();
             ctx.moveTo(list[i].x, list[i].y);
@@ -196,7 +196,7 @@ export function HeroPlayground({
   const runVibeCheck = () => {
     playSparkChord(soundEnabled);
     setVibeOutput([
-      '✓ Custom CSS3 Design Tokens: Loaded (#100D19 -> #F9A8D4)',
+      '✓ Custom CSS3 Design Tokens: Loaded (#FFF9F0 -> #F49B91 -> #DCCBFA)',
       '✓ Three.js + GSAP + Motion: 60fps ready',
       '✓ AI Pipeline: Streaming SSE + grounded citations',
       '★ Recruiter Readiness: 100% — Let’s build together!',
@@ -329,9 +329,9 @@ export function HeroPlayground({
           <div className="glass-panel gradient-ring sandbox-window">
             <div className="sandbox-bar">
               <div className="window-dots">
-                <span className="dot" style={{ backgroundColor: '#F9A8D4' }} />
-                <span className="dot" style={{ backgroundColor: '#C4B5FD' }} />
-                <span className="dot" style={{ backgroundColor: '#A855F7' }} />
+                <span className="dot" style={{ backgroundColor: '#E2705F' }} />
+                <span className="dot" style={{ backgroundColor: '#DCCBFA' }} />
+                <span className="dot" style={{ backgroundColor: '#F49B91' }} />
                 <span className="mono-tag" style={{ marginLeft: '0.4rem', color: 'var(--text-muted)' }}>
                   sandbox.jsx
                 </span>
@@ -405,7 +405,7 @@ export function HeroPlayground({
                   />
                   <div className="sandbox-overlay-top">
                     <span className="sandbox-chip">Move cursor · Click to pulse</span>
-                    <span className="sandbox-chip" style={{ color: 'var(--accent)', borderColor: 'rgba(249,168,212,0.28)' }}>
+                    <span className="sandbox-chip" style={{ color: 'var(--accent)', borderColor: 'rgba(255, 214, 194,0.28)' }}>
                       Pulses: {burstCount}
                     </span>
                   </div>
@@ -514,13 +514,13 @@ export function HeroPlayground({
                 <div className="code-dna-box">
                   <pre className="code-pre">
                     <code>
-                      <span style={{ color: '#F9A8D4' }}>const</span>{' '}
-                      <span style={{ color: '#F8F5FF' }}>sarvada</span> = {'{\n'}
-                      {'  '}degree: <span style={{ color: '#A855F7' }}>&quot;B.E. Computer Science&quot;</span>,{'\n'}
-                      {'  '}focus: [<span style={{ color: '#F9A8D4' }}>&quot;Full Stack&quot;</span>,{' '}
-                      <span style={{ color: '#F9A8D4' }}>&quot;AI Engineering&quot;</span>],{'\n'}
-                      {'  '}craft: <span style={{ color: '#A855F7' }}>&quot;React + CSS3 + Three.js + GSAP&quot;</span>,{'\n'}
-                      {'  '}curiosity: <span style={{ color: '#F8F5FF' }}>Infinity</span>,{'\n'}
+                      <span style={{ color: '#8A6D80' }}>const</span>{' '}
+                      <span style={{ color: '#392B40' }}>sarvada</span> = {'{\n'}
+                      {'  '}degree: <span style={{ color: '#E2705F' }}>&quot;B.E. Computer Science&quot;</span>,{'\n'}
+                      {'  '}focus: [<span style={{ color: '#8A6D80' }}>&quot;Full Stack&quot;</span>,{' '}
+                      <span style={{ color: '#8A6D80' }}>&quot;AI Engineering&quot;</span>],{'\n'}
+                      {'  '}craft: <span style={{ color: '#E2705F' }}>&quot;React + CSS3 + Three.js + GSAP&quot;</span>,{'\n'}
+                      {'  '}curiosity: <span style={{ color: '#392B40' }}>Infinity</span>,{'\n'}
                       {'};'}
                     </code>
                   </pre>
@@ -531,8 +531,8 @@ export function HeroPlayground({
                       animate={{ opacity: 1, y: 0 }}
                       style={{
                         borderRadius: '0.75rem',
-                        border: '1px solid rgba(168,85,247,0.32)',
-                        background: 'rgba(16,13,25,0.9)',
+                        border: '1px solid rgba(244, 155, 145,0.32)',
+                        background: 'rgba(255, 255, 255,0.9)',
                         padding: '0.6rem 0.75rem',
                         fontSize: '0.7rem',
                         color: 'var(--secondary)',

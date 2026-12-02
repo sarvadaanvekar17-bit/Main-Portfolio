@@ -117,7 +117,7 @@ export function Navbar({
             onClick={onOpenPalette}
             title="Open Command Palette (Ctrl+K)"
             className="pill-btn hide-mobile"
-            style={{ borderColor: 'rgba(168,85,247,0.38)', color: 'var(--secondary)' }}
+            style={{ borderColor: 'rgba(244, 155, 145,0.38)', color: 'var(--secondary)' }}
           >
             <Command size={14} />
             <span className="mono-tag">⌘K</span>
