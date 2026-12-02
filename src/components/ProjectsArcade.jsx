@@ -189,7 +189,7 @@ export function ProjectsArcade({ fxEnabled, soundEnabled }) {
                 <X size={16} />
               </button>
 
-              <div className="section-badge" style={{ background: 'rgba(244, 155, 145,0.16)' }}>
+              <div className="section-badge" style={{ background: 'rgba(133, 139, 104,0.16)' }}>
                 <span>{selectedProject.category}</span>
                 <span>·</span>
                 <span>{selectedProject.year}</span>
@@ -199,7 +199,7 @@ export function ProjectsArcade({ fxEnabled, soundEnabled }) {
                 {selectedProject.title}
               </h3>
               <p className="project-tagline">{selectedProject.tagline}</p>
-              <p style={{ marginTop: '1rem', fontSize: '0.94rem', color: 'rgba(57, 43, 64,0.92)' }}>
+              <p style={{ marginTop: '1rem', fontSize: '0.94rem', color: 'rgba(48, 61, 50,0.92)' }}>
                 {selectedProject.description}
               </p>
 
@@ -207,7 +207,7 @@ export function ProjectsArcade({ fxEnabled, soundEnabled }) {
                 style={{
                   marginTop: '1.25rem',
                   borderRadius: '1rem',
-                  border: '1px solid rgba(220, 203, 250,0.2)',
+                  border: '1px solid rgba(169, 174, 145,0.2)',
                   background: 'rgba(255, 255, 255,0.8)',
                   padding: '1rem',
                 }}
@@ -240,7 +240,7 @@ export function ProjectsArcade({ fxEnabled, soundEnabled }) {
                 style={{
                   marginTop: '1.4rem',
                   paddingTop: '1.2rem',
-                  borderTop: '1px solid rgba(57, 43, 64,0.1)',
+                  borderTop: '1px solid rgba(48, 61, 50,0.1)',
                   display: 'flex',
                   flexWrap: 'wrap',
                   justifyContent: 'space-between',

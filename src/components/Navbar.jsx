@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Command, Send, Volume2, VolumeX, Wand2 } from 'lucide-react';
+import { Command, Moon, Send, Sun, Volume2, VolumeX, Wand2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { playChime } from '../utils/sound';
 import { MagneticButton } from './MagneticButton';
@@ -22,6 +22,20 @@ export function Navbar({
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState('top');
+  const [theme, setTheme] = useState(
+    () => document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+  );
+
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    if (next === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    try { localStorage.setItem('sarvada-theme', next); } catch {}
+  };
 
   useEffect(() => {
     const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(Boolean);
@@ -104,6 +118,16 @@ export function Navbar({
 
           <button
             type="button"
+            onClick={toggleTheme}
+            title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="pill-btn icon-btn"
+          >
+            {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
+          </button>
+
+          <button
+            type="button"
             onClick={onToggleSound}
             title={soundEnabled ? 'Mute UI chimes' : 'Enable subtle UI chimes'}
             aria-label={soundEnabled ? 'Mute UI chimes' : 'Enable subtle UI chimes'}
@@ -117,7 +141,7 @@ export function Navbar({
             onClick={onOpenPalette}
             title="Open Command Palette (Ctrl+K)"
             className="pill-btn hide-mobile"
-            style={{ borderColor: 'rgba(244, 155, 145,0.38)', color: 'var(--secondary)' }}
+            style={{ borderColor: 'rgba(133, 139, 104,0.38)', color: 'var(--secondary)' }}
           >
             <Command size={14} />
             <span className="mono-tag">⌘K</span>

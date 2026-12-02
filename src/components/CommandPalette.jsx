@@ -145,7 +145,7 @@ export function CommandPalette({
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.75rem',
-                borderBottom: '1px solid rgba(57, 43, 64,0.1)',
+                borderBottom: '1px solid rgba(48, 61, 50,0.1)',
                 padding: '0.9rem 1rem',
               }}
             >
@@ -210,7 +210,7 @@ export function CommandPalette({
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                borderTop: '1px solid rgba(57, 43, 64,0.1)',
+                borderTop: '1px solid rgba(48, 61, 50,0.1)',
                 background: 'rgba(255, 255, 255,0.72)',
                 padding: '0.55rem 1rem',
                 fontSize: '0.68rem',

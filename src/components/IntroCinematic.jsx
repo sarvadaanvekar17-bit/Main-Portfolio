@@ -5,10 +5,10 @@ const EASE = [0.22, 1, 0.36, 1];
 
 const PETALS = [0, 1, 2, 3, 4, 5];
 const ORBS = [
-  { x: -190, y: -120, size: 54, color: '#DCCBFA', delay: 0.55 },
-  { x: 210, y: -90, size: 38, color: '#FFD6C2', delay: 0.7 },
+  { x: -190, y: -120, size: 54, color: '#A9AE91', delay: 0.55 },
+  { x: 210, y: -90, size: 38, color: '#626C49', delay: 0.7 },
   { x: -160, y: 130, size: 44, color: '#FFF0A8', delay: 0.85 },
-  { x: 185, y: 140, size: 30, color: '#F49B91', delay: 1.0 },
+  { x: 185, y: 140, size: 30, color: '#858B68', delay: 1.0 },
 ];
 
 export function IntroCinematic({ onComplete }) {

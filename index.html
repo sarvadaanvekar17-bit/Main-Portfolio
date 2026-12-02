@@ -8,7 +8,17 @@
       name="description"
       content="Sarvada Anvekar's Creative Playground — Computer Science Engineering graduate, aspiring Full Stack Developer & AI Engineering enthusiast."
     />
-    <meta name="theme-color" content="#FFF9F0" />
+    <meta name="theme-color" content="#F5F0E3" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('sarvada-theme');
+          if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

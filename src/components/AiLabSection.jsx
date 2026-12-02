@@ -5,9 +5,9 @@ import { AI_TWIN_PRESETS } from '../data/portfolioData';
 import { playChime, playSparkChord } from '../utils/sound';
 
 const TOKEN_STYLES = [
-  { background: 'rgba(244, 155, 145, 0.25)', borderColor: 'rgba(244, 155, 145, 0.5)' },
-  { background: 'rgba(220, 203, 250, 0.2)', borderColor: 'rgba(220, 203, 250, 0.45)' },
-  { background: 'rgba(255, 214, 194, 0.2)', borderColor: 'rgba(255, 214, 194, 0.45)' },
+  { background: 'rgba(133, 139, 104, 0.25)', borderColor: 'rgba(133, 139, 104, 0.5)' },
+  { background: 'rgba(169, 174, 145, 0.2)', borderColor: 'rgba(169, 174, 145, 0.45)' },
+  { background: 'rgba(217, 203, 179, 0.2)', borderColor: 'rgba(217, 203, 179, 0.45)' },
 ];
 
 function generateTwinReply(query) {
@@ -136,7 +136,7 @@ export function AiLabSection({ soundEnabled }) {
     <section id="ai-lab" className="container section gsap-reveal">
       <div className="section-header">
         <div className="gsap-stagger-head">
-          <div className="section-badge" style={{ borderColor: 'rgba(255, 214, 194,0.38)', color: 'var(--accent)' }}>
+          <div className="section-badge" style={{ borderColor: 'rgba(217, 203, 179,0.38)', color: 'var(--accent)' }}>
             <Bot size={14} />
             <span>04 / INTERACTIVE AI LAB</span>
           </div>
@@ -337,7 +337,7 @@ export function AiLabSection({ soundEnabled }) {
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 borderRadius: '1.1rem',
-                border: '1px solid rgba(57, 43, 64,0.1)',
+                border: '1px solid rgba(48, 61, 50,0.1)',
                 background: 'rgba(255, 255, 255,0.72)',
                 padding: '1.25rem',
               }}
@@ -348,7 +348,7 @@ export function AiLabSection({ soundEnabled }) {
                     <Sliders size={14} style={{ color: 'var(--primary)' }} />
                     Sampling Temperature
                   </span>
-                  <span className="tech-tag mono-tag" style={{ color: 'var(--accent)', background: 'rgba(244, 155, 145,0.2)' }}>
+                  <span className="tech-tag mono-tag" style={{ color: 'var(--accent)', background: 'rgba(133, 139, 104,0.2)' }}>
                     {temperature.toFixed(1)}
                   </span>
                 </div>
@@ -360,7 +360,7 @@ export function AiLabSection({ soundEnabled }) {
                   step="0.1"
                   value={temperature}
                   onChange={(e) => setTemperature(parseFloat(e.target.value))}
-                  style={{ width: '100%', marginTop: '0.75rem', accentColor: '#F49B91' }}
+                  style={{ width: '100%', marginTop: '0.75rem', accentColor: '#858B68' }}
                 />
 
                 <div className="mono-tag" style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-muted)', fontSize: '0.65rem' }}>
@@ -393,7 +393,7 @@ export function AiLabSection({ soundEnabled }) {
                 </div>
               </div>
 
-              <p style={{ marginTop: '1rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(57, 43, 64,0.1)', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+              <p style={{ marginTop: '1rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(48, 61, 50,0.1)', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
                 Visualizing concepts like tokenization, attention proximity, and temperature sampling helps teams reason clearly about LLM behavior.
               </p>
             </div>

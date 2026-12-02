@@ -36,7 +36,7 @@ export function ThreeNeuralOrb({ fxEnabled, soundEnabled }) {
     const orbGroup = new THREE.Group();
     scene.add(orbGroup);
 
-    // Outer icosahedron wireframe (#DCCBFA)
+    // Outer icosahedron wireframe (#A9AE91)
     const wireGeo = new THREE.IcosahedronGeometry(1.18, 2);
     const wireMat = new THREE.MeshBasicMaterial({
       color: 0xdccbfa,
@@ -47,7 +47,7 @@ export function ThreeNeuralOrb({ fxEnabled, soundEnabled }) {
     const wireMesh = new THREE.Mesh(wireGeo, wireMat);
     orbGroup.add(wireMesh);
 
-    // Inner glowing crystal (#F49B91)
+    // Inner glowing crystal (#858B68)
     const coreGeo = new THREE.OctahedronGeometry(0.66, 1);
     const coreMat = new THREE.MeshStandardMaterial({
       color: 0xf49b91,
@@ -60,7 +60,7 @@ export function ThreeNeuralOrb({ fxEnabled, soundEnabled }) {
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     orbGroup.add(coreMesh);
 
-    // Orbital accent ring (#E2705F)
+    // Orbital accent ring (#626C49)
     const ringGeo = new THREE.TorusGeometry(1.52, 0.018, 12, 96);
     const ringMat = new THREE.MeshBasicMaterial({
       color: 0xe2705f,
@@ -211,7 +211,7 @@ export function ThreeNeuralOrb({ fxEnabled, soundEnabled }) {
 
       <div className="sandbox-overlay-top">
         <span className="sandbox-chip">Three.js WebGL · Move &amp; Click</span>
-        <span className="sandbox-chip" style={{ color: 'var(--accent)', borderColor: 'rgba(255, 214, 194,0.28)' }}>
+        <span className="sandbox-chip" style={{ color: 'var(--accent)', borderColor: 'rgba(217, 203, 179,0.28)' }}>
           Pulses: {pulseCount}
         </span>
       </div>

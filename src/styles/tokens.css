@@ -1,24 +1,24 @@
 :root {
   color-scheme: light;
 
-  /* Core Design Identity Palette — Warm Ivory & Pastel */
-  --bg: #FFF9F0;
-  --surface: #FFFFFF;
-  --surface-elevated: #FFEFE2;
-  --primary: #F49B91;
-  --secondary: #8A6D80;
-  --accent: #B96A7E;
-  --text-main: #392B40;
-  --text-muted: #8A7684;
+  /* Olive & Pearl Luxury Editorial */
+  --bg: #F5F0E3;
+  --surface: #FCFAF5;
+  --surface-elevated: #E9E5DC;
+  --primary: #626C49;
+  --secondary: #B3A078;
+  --accent: #626C49;
+  --text-main: #303D32;
+  --text-muted: #7A7F63;
 
   /* Gradients & Borders */
-  --gradient-brand: linear-gradient(125deg, #DCCBFA 0%, #F49B91 55%, #8A6D80 100%);
-  --gradient-cta: linear-gradient(135deg, #F49B91 0%, #E2705F 50%, #C77B8E 100%);
-  --border-subtle: rgba(57, 43, 64, 0.12);
-  --border-glow: rgba(244, 155, 145, 0.55);
+  --gradient-brand: linear-gradient(125deg, #A9AE91 0%, #858B68 55%, #626C49 100%);
+  --gradient-cta: linear-gradient(135deg, #B3A078 0%, #626C49 60%, #46513D 100%);
+  --border-subtle: rgba(48, 61, 50, 0.14);
+  --border-glow: rgba(179, 160, 120, 0.55);
 
   /* Typography */
-  --font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
@@ -29,9 +29,32 @@
   --radius-pill: 9999px;
 
   --shadow-glass:
-    0 20px 50px -18px rgba(57, 43, 64, 0.18),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+    0 20px 50px -18px rgba(48, 61, 50, 0.18),
+    inset 0 1px 0 0 rgba(252, 250, 245, 0.8);
   --shadow-glow:
-    0 22px 60px -18px rgba(244, 155, 145, 0.28),
-    0 0 34px -14px rgba(220, 203, 250, 0.4);
+    0 22px 60px -18px rgba(98, 108, 73, 0.25),
+    0 0 34px -14px rgba(179, 160, 120, 0.35);
+}
+
+/* Dark mode — deep forest editorial */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #171C17;
+  --surface: #1F261F;
+  --surface-elevated: #2A332A;
+  --primary: #A9AE91;
+  --secondary: #B3A078;
+  --accent: #CBB88F;
+  --text-main: #F0EDE2;
+  --text-muted: #A9AE91;
+  --gradient-brand: linear-gradient(125deg, #A9AE91 0%, #858B68 55%, #CBB88F 100%);
+  --gradient-cta: linear-gradient(135deg, #B3A078 0%, #A9AE91 60%, #858B68 100%);
+  --border-subtle: rgba(240, 237, 226, 0.12);
+  --border-glow: rgba(179, 160, 120, 0.5);
+  --shadow-glass:
+    0 20px 50px -18px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 0 rgba(240, 237, 226, 0.06);
+  --shadow-glow:
+    0 22px 60px -18px rgba(0, 0, 0, 0.5),
+    0 0 34px -14px rgba(179, 160, 120, 0.3);
 }

@@ -33,7 +33,7 @@ export function AmbientBackdrop({ fxEnabled }) {
         <div
           className="cursor-spotlight"
           style={{
-            background: `radial-gradient(520px circle at ${cursor.x}% ${cursor.y}%, rgba(244, 155, 145, 0.11), rgba(255, 214, 194, 0.04) 40%, transparent 70%)`,
+            background: `radial-gradient(520px circle at ${cursor.x}% ${cursor.y}%, rgba(133, 139, 104, 0.11), rgba(217, 203, 179, 0.04) 40%, transparent 70%)`,
           }}
         />
       )}

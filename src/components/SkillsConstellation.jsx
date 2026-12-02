@@ -31,11 +31,11 @@ const SKILL_ICONS = {
 };
 
 const CATEGORY_BADGES = {
-  Frontend: { color: '#8A6D80', border: 'rgba(220, 203, 250,0.35)', bg: 'rgba(220, 203, 250,0.12)' },
-  Backend: { color: '#E2705F', border: 'rgba(244, 155, 145,0.4)', bg: 'rgba(244, 155, 145,0.15)' },
-  Programming: { color: '#D98E73', border: 'rgba(255, 214, 194,0.38)', bg: 'rgba(255, 214, 194,0.14)' },
-  Tools: { color: '#8A6D80', border: 'rgba(220, 203, 250,0.32)', bg: 'rgba(220, 203, 250,0.1)' },
-  Additional: { color: '#D98E73', border: 'rgba(255, 214, 194,0.42)', bg: 'rgba(255, 214, 194,0.16)' },
+  Frontend: { color: '#A9AE91', border: 'rgba(169, 174, 145,0.35)', bg: 'rgba(169, 174, 145,0.12)' },
+  Backend: { color: '#626C49', border: 'rgba(133, 139, 104,0.4)', bg: 'rgba(133, 139, 104,0.15)' },
+  Programming: { color: '#D98E73', border: 'rgba(217, 203, 179,0.38)', bg: 'rgba(217, 203, 179,0.14)' },
+  Tools: { color: '#A9AE91', border: 'rgba(169, 174, 145,0.32)', bg: 'rgba(169, 174, 145,0.1)' },
+  Additional: { color: '#D98E73', border: 'rgba(217, 203, 179,0.42)', bg: 'rgba(217, 203, 179,0.16)' },
 };
 
 export function SkillsConstellation({ fxEnabled = true, soundEnabled }) {
@@ -214,7 +214,7 @@ export function SkillsConstellation({ fxEnabled = true, soundEnabled }) {
               style={{
                 marginTop: '1.2rem',
                 borderRadius: '1rem',
-                border: '1px solid rgba(57, 43, 64,0.1)',
+                border: '1px solid rgba(48, 61, 50,0.1)',
                 background: 'rgba(255, 255, 255,0.75)',
                 padding: '0.9rem',
               }}

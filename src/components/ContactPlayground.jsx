@@ -103,7 +103,7 @@ export function ContactPlayground({ soundEnabled, onOpenResume }) {
         <div className="contact-grid">
           <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
-              <div className="section-badge" style={{ borderColor: 'rgba(255, 214, 194,0.38)', background: 'var(--bg)', color: 'var(--accent)' }}>
+              <div className="section-badge" style={{ borderColor: 'rgba(217, 203, 179,0.38)', background: 'var(--bg)', color: 'var(--accent)' }}>
                 <Sparkles size={14} />
                 <span>07 / SAY HI &amp; COLLABORATE</span>
               </div>
@@ -120,7 +120,7 @@ export function ContactPlayground({ soundEnabled, onOpenResume }) {
                 <MagneticButton
                   onClick={handleCopy}
                   className="pill-btn"
-                  style={{ borderColor: 'rgba(244, 155, 145,0.45)', background: 'rgba(255, 255, 255,0.8)', color: 'var(--text-main)', padding: '0.6rem 0.95rem' }}
+                  style={{ borderColor: 'rgba(133, 139, 104,0.45)', background: 'rgba(255, 255, 255,0.8)', color: 'var(--text-main)', padding: '0.6rem 0.95rem' }}
                 >
                   {copied ? (
                     <>
@@ -181,7 +181,7 @@ export function ContactPlayground({ soundEnabled, onOpenResume }) {
               style={{
                 marginTop: '2rem',
                 borderRadius: '1rem',
-                border: '1px solid rgba(57, 43, 64,0.1)',
+                border: '1px solid rgba(48, 61, 50,0.1)',
                 background: 'rgba(255, 255, 255,0.68)',
                 padding: '1rem',
               }}
@@ -202,7 +202,7 @@ export function ContactPlayground({ soundEnabled, onOpenResume }) {
                     onClick={() => bumpReaction(item.key)}
                     className="pill-btn"
                     style={{
-                      borderColor: 'rgba(220, 203, 250,0.28)',
+                      borderColor: 'rgba(169, 174, 145,0.28)',
                       background: 'var(--surface)',
                       color: 'var(--text-main)',
                       padding: '0.48rem 0.85rem',
