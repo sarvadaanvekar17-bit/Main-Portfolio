@@ -13,6 +13,7 @@ import { Footer } from './components/Footer';
 import { HeroPlayground } from './components/HeroPlayground';
 import { IntroCinematic } from './components/IntroCinematic';
 import { CinematicHero } from './components/CinematicHero';
+import { CinematicOutro } from './components/CinematicOutro';
 import { Navbar } from './components/Navbar';
 import { ProjectsArcade } from './components/ProjectsArcade';
 import { ResumeModal } from './components/ResumeModal';
@@ -241,6 +242,8 @@ export function App() {
           }}
         />
       </main>
+
+      <CinematicOutro />
 
       <Footer onReplayIntro={() => {
         try {
